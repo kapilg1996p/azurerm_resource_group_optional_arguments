@@ -1,0 +1,41 @@
+in resource group we have 2 type of arguments.
+1. requred arguments
+2. optional arguments
+
+
+1. requred arguments are mandaitory without these argument code will not work
+2. optional arguments are not mendotery and in resource_group we have 2 optional argumnents
+A- managed_by
+B- tags
+
+in managed by arguments in terraform used to specify which azure resource or application managing
+the resource group.
+
+Eg;- managed_by = "/subscriptions/xxxx/resourceGroups/demo-rg/providers/Microsoft.ContainerService/managedClusters/aks-demo"
+meaning resource group managed by AKS cluster.
+
+
+where it is commanly used 
+AKS managed resource
+azure data brick
+managed application
+platform managed resourceGroups
+
+
+tags- tags are metadata key value pairs, they help in resource organazation, cost management,
+automation, governence and filtering. in real project tags are used to identify environment,
+owenership and project
+
+Eg;- resource "azurerm_resource_group" "rg" {
+
+  name     = "rg-demo"
+  location = "East US"
+
+  tags = {
+    Environment = "Dev" # cost tracking
+    Project     = "Ecommerce" # Project-wise billing
+    Team        = "Platform" # resource filtering
+    ManagedBy   = "Terraform" # Tool identification
+  }
+}
+
